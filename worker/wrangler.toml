@@ -1,0 +1,6 @@
+name = "acme-orders-edge"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ORDERS_API_URL = "https://orders.acme.example"

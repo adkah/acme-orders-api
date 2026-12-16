@@ -1,0 +1,2 @@
+# Copy to prod.tfvars (gitignored) and run: terraform apply -var-file=prod.tfvars
+db_master_password = "change-me"

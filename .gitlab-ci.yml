@@ -1,0 +1,22 @@
+# Mirror of this repo on gitlab.com/adkah/acme-orders-api. DATABASE_URL and STRIPE_SECRET_KEY are
+# masked CI/CD variables in the GitLab project settings.
+stages:
+  - test
+  - deploy
+
+test:
+  stage: test
+  image: node:22
+  script:
+    - npm ci
+    - npm test --if-present
+
+deploy:
+  stage: deploy
+  image: node:22
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - npm ci
+    - npm run migrate
+    - npm run smoke
