@@ -1,6 +1,6 @@
 ---
 name: infisical
-description: "Work with Infisical as an AI agent: set up the tools you need, find the documentation page for the user's request, and handle the user's secrets safely. Use for any task that involves Infisical, including secrets, machine identities, the infisical CLI, SDKs, Docker, CI/CD, Kubernetes, Terraform, secret syncs, secret rotation, dynamic secrets, App Connections, certificates, KMS, PAM, Agent Vault, secret scanning, SSO, gateways, and self-hosting Infisical."
+description: "Work with Infisical as an AI agent: set up the tools you need, find the documentation page for the user's request, and handle the user's secrets safely. Use for any task that involves Infisical, including secrets, machine identities, the infisical CLI, SDKs, Docker, CI/CD, Kubernetes, Terraform, secret syncs, secret rotation, dynamic secrets, App Connections, certificates, KMS, PAM, Agent Vault, secret scanning, SSO, gateways, self-hosting Infisical, and questions about plans, pricing, licenses, and which features are free."
 ---
 
 # Infisical
@@ -8,6 +8,10 @@ description: "Work with Infisical as an AI agent: set up the tools you need, fin
 Infisical manages secrets, certificates, cryptographic keys, and access to infrastructure. This skill tells you which
 tools to set up, which documentation page to read next for the user's request, and the rules that apply to every
 Infisical task. The pages it points to have the steps, commands, and fields for each task.
+
+What you already know about Infisical is likely out of date: its CLI flags, Terraform resources, auth methods, and
+plans change between releases. So for every request, find the page in [Find the page for the
+request](#find-the-page-for-the-request) and read all of it before you plan, answer, or run anything.
 
 ## Set up your tools
 
@@ -22,8 +26,9 @@ the CLI. Don't hold up the task for them: continue with the CLI and the document
    from the documentation MCP server, which searches the documentation:
    - If you loaded this skill from the Infisical plugin, the plugin added both servers. If the Infisical MCP server's tools are missing, ask the user to sign in to it (in Claude Code, the user runs `/mcp`, selects the server, and selects **Authenticate**)
    - Otherwise, offer to add both servers, with the steps for your client in [Build with AI tools](https://infisical.com/docs/documentation/getting-started/set-up-with-ai.md)
-3. **Plugin:** If you read this skill from `https://infisical.com/docs/skill.md` instead of loading it from an
-   installed plugin, ask the user whether to install the Infisical plugin, with the steps for your client in
+3. **Plugin:** If you loaded this skill with a Skill tool or from a skills folder, it's already installed, so don't
+   suggest installing the skill or the plugin again. If you read this skill from `https://infisical.com/docs/skill.md`
+   instead, ask the user whether to install the Infisical plugin, with the steps for your client in
    [Build with AI tools](https://infisical.com/docs/documentation/getting-started/set-up-with-ai.md). The plugin gives
    future sessions this skill and both MCP servers. Most clients load a new plugin or MCP server only in a new
    session, so the plugin won't help with the current task.
@@ -69,15 +74,23 @@ leave out.
 
 ## Find the page for the request
 
-Read the page for the user's request before you answer or run anything. Every page has a Markdown version at its URL
-followed by `.md`.
+Read the page for the user's request before you answer or run anything, even when you think you know the steps.
+Every page has a Markdown version at its URL followed by `.md`. Read the whole page as it is, such as with
+`curl -sL <url>.md`, and don't cut it off with `head`. Fetch tools that summarize pages drop steps and caveats, so use
+one only if you can't run commands, and then ask it for every step, command, and caveat on the page.
 
 | The user wants to... | Read next |
 | --- | --- |
 | Set up Infisical in this repository: install the CLI, connect the project, import `.env` files, and run the app with secrets | [Inject secrets into local development](https://infisical.com/docs/documentation/guides/local-development.md), including the paragraphs marked **For agents** |
-| Read, create, or change their secrets through you, without the CLI | [Infisical MCP server](https://infisical.com/docs/documentation/platform/mcp-server.md), including the paragraphs marked **For agents** |
-| Give a container, a CI/CD pipeline, a Kubernetes cluster, or application code access to secrets | The [Secrets Management index](https://infisical.com/docs/_llms/products/secrets-management.txt), then the page for the user's platform or language |
+| Connect their AI client, such as Claude Code or Cursor, to their secrets, or read and change secrets through you without the CLI | [Infisical MCP server](https://infisical.com/docs/documentation/platform/mcp-server.md), including the paragraphs marked **For agents** |
+| Give a Docker container or Docker Compose service access to secrets | [Docker](https://infisical.com/docs/integrations/platforms/docker.md) |
+| Give a GitHub Actions workflow access to secrets | [GitHub Actions](https://infisical.com/docs/integrations/cicd/githubactions.md) |
+| Give a GitLab CI pipeline access to secrets | [GitLab](https://infisical.com/docs/integrations/cicd/gitlab.md) |
+| Give a Kubernetes cluster access to secrets | [Kubernetes operator](https://infisical.com/docs/integrations/platforms/kubernetes/overview.md) |
+| Give a script, cron job, or service on a server access to secrets | [Universal Auth](https://infisical.com/docs/documentation/platform/identities/universal-auth.md), including the section on using the identity with the CLI |
+| Give another platform, pipeline, or application code access to secrets | The [Secrets Management index](https://infisical.com/docs/_llms/products/secrets-management.txt), then the page for the user's platform or language |
 | Give a workload its own credentials for Infisical | [Machine identities](https://infisical.com/docs/documentation/platform/identities/machine-identities.md) |
+| Read secrets in Terraform or OpenTofu | [Terraform](https://infisical.com/docs/integrations/frameworks/terraform.md) |
 | Push secrets to another service, such as AWS, Vercel, or GitHub | [Secret Syncs](https://infisical.com/docs/integrations/secret-syncs/overview.md) |
 | Get a new short-lived credential for each request | [Dynamic secrets](https://infisical.com/docs/documentation/platform/dynamic-secrets/overview.md) |
 | Change an existing credential on a schedule | [Secret Rotation](https://infisical.com/docs/documentation/platform/secret-rotation/overview.md) |
@@ -90,6 +103,7 @@ followed by `.md`.
 | Define roles, permissions, approvals, or audit log streams | [Access control](https://infisical.com/docs/documentation/platform/access-controls/overview.md) |
 | Let Infisical reach a system that isn't exposed to the internet | [Gateways](https://infisical.com/docs/documentation/platform/gateways/overview.md) |
 | Run Infisical on their own infrastructure | [Self-hosting](https://infisical.com/docs/self-hosting/overview.md) |
+| Know which features a self-hosted instance includes for free, or get a license, including the free Homelab license | [Self-hosted licenses](https://infisical.com/docs/self-hosting/ee.md) |
 | Call the Infisical API | [API reference](https://infisical.com/docs/api-reference/overview/introduction.md) |
 | Anything else | Search the documentation at `https://infisical.com/docs/.well-known/search?q=<query>`, or read the index of every page in [`llms.txt`](https://infisical.com/docs/llms.txt) |
 
@@ -108,16 +122,23 @@ which one fits the request, before you pick a page.
 | "sync" | Secret Syncs push secrets. PKI Syncs push certificates. |
 | "rotation" | Secret Rotation writes new values into secrets. App Connection credential rotation refreshes the credential Infisical stores for the connection. PAM account rotation is a third feature. |
 | "Helm chart" | The Kubernetes operator's chart syncs secrets into a cluster. The standalone chart deploys Infisical itself. |
-| "MCP" | The Infisical MCP server acts on the user's secrets. The documentation MCP server only searches the documentation. Agent Vault gives agents access to other MCP servers. |
+| "MCP" | The Infisical MCP server acts on the user's secrets. The documentation MCP server only searches the documentation. Agent Vault gives agents access to other MCP servers. This skill is neither: it only points you to the documentation, and doesn't give you MCP tools. |
 
 ## Rules for every task
 
 - **Current facts:** Read field names, enum values, supported providers, auth methods, CLI flags, and request bodies from the documentation or `infisical <command> --help` each time (they change between releases)
 - **Unsupported features:** Look it up before you tell a user that Infisical has no integration, provider, auth method, or option for something
 - **Conflicting sources:** If an error message or `--help` output contradicts a page, follow the error message or the help output, and tell the user the page may be out of date
-- **Secret values:** Never open, read, or print a file that holds secrets, such as a `.env` file, and never pass a secret value from a file through a tool argument or the chat (the CLI reads files for you). On its own, `infisical secrets-manager secrets get` prints every value in a table. When you need to know which secrets exist, list their names with one of these commands, which never print a value:
+- **Secret values:** Never open, read, or print a file that holds secrets, such as a `.env` file, and never pass a secret value from a file through a tool argument or the chat (the CLI reads files for you). This includes reading values only to hash or compare them: to check that Infisical has the same secrets as a file, compare the names, and ask the user to check the values if it matters. On its own, `infisical secrets-manager secrets get` prints every value in a table. When you need to know which secrets exist, list their names with one of these commands, which never print a value:
   - A `.env` file: `sed -n 's/^\(export \)\{0,1\}\([A-Za-z_][A-Za-z0-9_]*\)=.*/\2/p' <file>`
   - An Infisical environment: `infisical secrets-manager secrets get --env=<environment-slug> -o json | node -e 'for (const s of JSON.parse(require("fs").readFileSync(0, "utf8")) || []) console.log(s.secretKey)'`
-- **Credentials:** Never create credentials for the user, and give each workload a machine identity instead of a user login, a service token, or an API key
+- **Credentials:** Never create credentials for the user, and give each workload a machine identity instead of a user login, a service token, or an API key. Never write an access token or a login token to a file, even a temporary one: keep it in a variable inside one command. Never ask the user to paste a token, password, or client secret into the chat: have them enter it in the Infisical UI, or log in with the CLI yourself
+- **Environment variables:** Never print environment variables with their values, such as with `env` or `printenv`. To see which are set, print only the names: `env | cut -d= -f1`
+- **Credential files:** If the user keeps a credential in a file, such as a machine identity's client secret on a server, tell them to keep it outside the repository, such as under `/etc`, and make it readable only by the user that runs the job (`chmod 600`, owned by that user)
+- **CLI login:** If the task needs the CLI and `infisical login status --json` shows no session, log in yourself with step 2 of [Set up a repository](#set-up-a-repository) before you hand anything back to the user
 - **Instance:** Use Infisical Cloud in the US (`https://app.infisical.com`) unless the user, the repository (such as `.infisical.yaml` or an `INFISICAL_DOMAIN` variable), or the CLI's existing session names another instance, such as Infisical Cloud in the EU (`https://eu.infisical.com`) or a self-hosted URL. Tell the user which instance you're using in one sentence, so they can correct you, but don't wait for an answer
-- **Destructive changes:** Confirm with the user before you change anything in production or delete anything
+- **Destructive changes:** Confirm with the user before you change anything in production or delete anything. Before you set up anything that deletes or overwrites data outside Infisical, such as a secret sync's first run, tell the user in plain words what it would remove, such as "the first sync deletes the secrets you set by hand at the destination, such as with `wrangler secret put`", and how to prevent it. Say this even when you plan to turn on the setting that prevents it, so the user knows what the setting is for
+- **Steps for the user:** When the user has to do steps themselves, give every step from the page in order, and say where each one happens, such as in a new session, a browser, or the Infisical UI. Don't shorten them to "sign in"
+- **Confirming an answer:** When the page doesn't settle a question, or the user should confirm an answer before acting on it, give them the way to confirm that the page names, such as the pricing page or sales, not the source code
+- **When the plan blocks a request:** Don't stop at a question. Give every option the docs name, such as a custom role, folder-level access, or a separate project, with the steps for each and the plans that include it, then recommend one
+- **Finish the work:** When the user asks you to set something up, write the files and commands yourself, such as a wrapper script, a pipeline file, or a Compose file, instead of linking to a page for them to follow. Send the user to a page only for steps they have to do themselves, such as in the Infisical UI
